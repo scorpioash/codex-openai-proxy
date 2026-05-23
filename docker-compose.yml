@@ -1,0 +1,14 @@
+services:
+  codex-proxy:
+    build: .
+    container_name: codex-openai-proxy
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    # 也可以直接在这里配置变量（优先级高于 .env）：
+    # environment:
+    #   - API_KEY=sk-xxxxxxxx
+    #   - DEFAULT_MODEL=deepseek-coder
+    #   - LOG_LEVEL=INFO
